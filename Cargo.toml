@@ -1,0 +1,25 @@
+[package]
+name = "rss-parser"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.100"
+chrono = { version = "0.4.42", features = ["serde"] }
+dotenvy = "0.15.7"
+feed-rs = "2.3.1"
+futures = "0.3.31"
+html-escape = "0.2.13"
+regex = "1.12.2"
+reqwest = { version = "0.12.24", features = ["blocking", "rustls-tls"] }
+rust_xlsxwriter = "0.92.2"
+tokio = { version = "1.48.0", features = ["macros", "rt-multi-thread"] }
+url = "2.5.7"
+
+[profile.release]
+opt-level = 3           # or "z" for size, but for speed use 3
+lto = "fat"             # better cross-crate optimization, slower build
+codegen-units = 1       # better optimization, slower build
+panic = "abort"         # avoids unwinding runtime cost
+strip = "symbols"       # or true; smaller binary, can help i-cache a bit
+debug = false

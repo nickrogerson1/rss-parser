@@ -1,0 +1,4 @@
+/target
+.env
+*.txt
+google_alerts_*.xlsx
